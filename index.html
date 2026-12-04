@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joris Music — Coming Soon</title>
+  <meta name="description" content="Joris Music — neue Sounds, neue Energie. Die Website ist bald live." />
+  <meta name="theme-color" content="#05060a" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Joris Music — Coming Soon" />
+  <meta property="og:description" content="Neue Sounds, neue Energie. Die Website ist bald live." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305060a'/%3E%3Cg fill='%238b5cf6'%3E%3Crect x='14' y='26' width='6' height='12' rx='3'/%3E%3Crect x='24' y='18' width='6' height='28' rx='3'/%3E%3Crect x='34' y='22' width='6' height='20' rx='3'/%3E%3Crect x='44' y='14' width='6' height='36' rx='3'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hintergrund -->
+  <div class="bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="grid-lines"></div>
+    <div class="grain"></div>
+    <div class="spotlight" id="spotlight"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="Joris Music Startseite">
+      <span class="logo-mark" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <span class="logo-text">JORIS<span class="logo-dot">.</span>MUSIC</span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#music">Music</a>
+      <a href="#live">Live</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="header-cta" href="#notify">Updates</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Im Studio · Coming Soon
+      </p>
+
+      <h1 class="hero-title">
+        <span class="line">Sound,</span>
+        <span class="line">der <em>bleibt</em>.</span>
+      </h1>
+
+      <p class="hero-sub">
+        Neue Tracks, spät nachts gebaut. Diese Seite ist noch ein Platzhalter —
+        aber der Sound dahinter ist es nicht.
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="#notify">
+          <span>Updates erhalten</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+        <a class="btn btn-ghost" href="#music">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <span>Reinhören</span>
+        </a>
+      </div>
+
+      <div class="equalizer" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </section>
+
+    <section class="cards" id="music">
+      <article class="card">
+        <span class="card-index">01</span>
+        <h2>Drops</h2>
+        <p>Kurze Releases, unangekündigt. Wer hier vorbeischaut, hört sie zuerst.</p>
+        <span class="card-tag">in Arbeit</span>
+      </article>
+      <article class="card" id="live">
+        <span class="card-index">02</span>
+        <h2>Live</h2>
+        <p>Sets zwischen Club und Wohnzimmer. Termine folgen, sobald der Kalender steht.</p>
+        <span class="card-tag">bald</span>
+      </article>
+      <article class="card" id="about">
+        <span class="card-index">03</span>
+        <h2>About</h2>
+        <p>Ein Projekt, ein Ohr für Details und eine Schwäche für gute Bässe.</p>
+        <span class="card-tag">Hi</span>
+      </article>
+    </section>
+
+    <section class="notify" id="notify">
+      <div class="notify-inner">
+        <h2>Sei da, wenn's losgeht.</h2>
+        <p>Trag dich ein und bekomm eine Nachricht zum ersten Drop. Kein Spam, versprochen.</p>
+        <form class="notify-form" id="notify-form" novalidate>
+          <label class="sr-only" for="email">E-Mail-Adresse</label>
+          <input id="email" name="email" type="email" placeholder="du@example.com" autocomplete="email" required />
+          <button type="submit">Eintragen</button>
+        </form>
+        <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year">2026</span> Joris Music</span>
+    <span class="footer-links">
+      <a href="#" aria-disabled="true">Instagram</a>
+      <a href="#" aria-disabled="true">SoundCloud</a>
+      <a href="#" aria-disabled="true">Spotify</a>
+    </span>
+    <span class="footer-build">Platzhalter v1</span>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

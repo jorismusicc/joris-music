@@ -1,75 +1,77 @@
-# Joris Music — Platzhalter-Website
+# Joris — Musiker-Website
 
-Statische Coming-Soon-Seite. Kein Framework, kein Build-Schritt, keine npm-Abhängigkeiten.
-Einfach hochladen und fertig.
+Statische Website. Kein Framework, kein Build-Schritt, keine externen Abrufe
+(Schriften liegen lokal). Läuft auf Cloudflare Pages.
 
-## Dateien
+## Aufbau
 
-| Datei        | Zweck                                              |
-| ------------ | -------------------------------------------------- |
-| `index.html` | Die eigentliche Seite                              |
-| `style.css`  | Design (Aurora-Hintergrund, Equalizer, Glass-Cards) |
-| `app.js`     | Maus-Spotlight, Jahr im Footer, Formular-Platzhalter |
-| `404.html`   | Eigene Fehlerseite (komplett eigenständig, ohne externe CSS-Datei) |
-| `_headers`   | Sicherheits-Header + Caching (Cloudflare Pages)    |
-| `robots.txt` | Suchmaschinen-Freigabe                             |
+```
+index.html        Startseite: Hero, neuester Release, Musik, Über, Live, Newsletter, Kontakt
+impressum.html    Impressum (Platzhalter ausfüllen!)
+datenschutz.html  Datenschutzerklärung
+404.html          Fehlerseite
+style.css         komplettes Design
+app.js            Footer-Jahr + Newsletter-Validierung (mehr nicht)
+fonts/            Instrument Serif + Inter, lokal
+_headers          Security-Header + Caching für Cloudflare Pages
+```
+
+## Was du ersetzen musst
+
+Alle Stellen sind im HTML mit `ERSETZEN` kommentiert. Suche danach:
+
+```powershell
+Select-String -Path *.html -Pattern "ERSETZEN|\[" | Select-Object Filename, LineNumber, Line
+```
+
+Konkret:
+
+1. **Name** — „Joris" steht in `index.html` (Hero, Footer, Titel), `impressum.html`,
+   `datenschutz.html`, `404.html` und in den Meta-Tags.
+2. **Stadt / Genre** — Hero-Zeile, JSON-LD (`"genre"`).
+3. **Release-Daten** — Titel, Monat, Beschreibung und die Plattform-Links in
+   `#release`. Cover unter `img/` ablegen und im `.media`-Block als `<img>` einsetzen.
+4. **Diskografie** — Listeneinträge in `#musik`. Der Kommentar darüber zeigt den
+   Block zum Kopieren für neue Releases.
+5. **Über-Text** — drei Absätze in `#ueber`, plus Porträtfoto.
+6. **Live-Termine** — solange keine Termine da sind, bleibt der leere Zustand stehen.
+   Der Kommentar in `#live` enthält die fertige Liste zum Einkopieren.
+7. **Newsletter** — das Formular validiert nur. Für echten Versand einen Dienst
+   anbinden (Buttondown, MailerLite o. ä.) und in `app.js` den `fetch`-Aufruf
+   ergänzen. Datenschutztext dann entsprechend anpassen.
+8. **Kontakt** — Mailadresse (`mailto:` und Text) und die Social-Links mit echten
+   Handles. Nicht genutzte Zeilen löschen.
+9. **Impressum** — Name, Adresse, Mail. **Pflicht, bevor die Seite live geht.**
+10. **OG-Bild** — `img/og.jpg` (1200 × 630 px) anlegen und in `index.html` die
+    absolute URL eintragen.
+
+Bilder gehören in einen Ordner `img/` (selbst anlegen). Empfehlung: Cover als
+JPG/WebP, max. 1600 px, unter 300 KB.
 
 ## Lokal ansehen
 
-Doppelklick auf `index.html` reicht schon. Für realistischere Bedingungen
-(z. B. damit `/style.css` in der 404-Seite lädt):
+`index.html` doppelklicken reicht. Für korrekte Pfade auf Unterseiten:
 
 ```powershell
-# mit Python (falls installiert)
 python -m http.server 8080
 ```
 
-Dann <http://localhost:8080> öffnen.
+## Veröffentlichen
 
-## Auf Cloudflare veröffentlichen — Option A: Pages (einfachster Weg)
+Push auf `main`. Cloudflare Pages ist mit dem Repo verbunden und deployt automatisch.
 
-1. <https://dash.cloudflare.com> öffnen → **Workers & Pages** → **Create** → **Pages**.
-2. **Upload assets** (Direkt-Upload) wählen.
-3. Den kompletten Ordner `Joris-music` hineinziehen (oder die Dateien daraus).
-4. **Deploy site** klicken. Nach ein paar Sekunden gibt es eine URL wie
-   `https://joris-music.pages.dev`.
+Neues Projekt einrichten: **Cloudflare Dashboard → Workers & Pages → Create →
+Pages → Connect to Git**, Framework `None`, Build-Command leer,
+Output-Directory `/`.
 
-Kein Build-Command, kein Framework-Preset, Output-Directory = der Ordner selbst.
+## Design anpassen
 
-## Auf Cloudflare veröffentlichen — Option B: Pages + Git
+Farben und Typografie stehen oben in `style.css` unter `:root`:
 
-1. Ordner in ein GitHub-Repo pushen.
-2. In Cloudflare: **Pages** → **Connect to Git** → Repo wählen.
-3. Framework-Preset: **None**. Build command: *leer*. Build output directory: `/`.
-4. Deploy. Jeder Push aktualisiert die Seite automatisch.
+- `--paper` / `--paper-deep` — Hintergründe
+- `--ink` / `--ink-soft` / `--muted` — Text
+- `--accent` — Rot für Hover-Zustände
+- `--gutter`, `--section` — Abstände
 
-## Auf Cloudflare veröffentlichen — Option C: Wrangler (Worker mit Assets)
-
-Nur nötig, wenn du später echte Server-Logik (z. B. das E-Mail-Formular) willst.
-Voraussetzung: Node.js installiert.
-
-```powershell
-npm i -D wrangler
-npx wrangler login
-npx wrangler deploy --assets . --name joris-music --compatibility-date 2026-01-01
-```
-
-## Eigene Domain
-
-Im Cloudflare-Dashboard beim Pages-Projekt unter **Custom domains** →
-`joris-music.de` (oder was auch immer) hinzufügen. DNS-Einträge macht Cloudflare
-bei einer dort verwalteten Domain automatisch.
-
-## Was noch Platzhalter ist
-
-- Die drei Karten (Drops / Live / About) sind reiner Text.
-- Die Social-Links im Footer zeigen auf `#`.
-- Das E-Mail-Formular validiert nur und zeigt eine Hinweis-Meldung — es speichert
-  nichts. Für echte Anmeldungen: Cloudflare Worker + KV/D1 oder ein Dienst wie Buttondown.
-- Kein echtes Audio — der Equalizer ist reines CSS.
-
-## Anpassen
-
-- Farben: oben in `style.css` unter `:root` (`--violet`, `--cyan`, `--pink`, `--bg`).
-- Texte: direkt in `index.html`.
-- Fonts: Google Fonts `Outfit` + `Space Mono` (in `index.html` verlinkt).
+Schriften tauschen: Dateien in `fonts/` ersetzen und die `@font-face`-Blöcke
+oben in `style.css` anpassen.

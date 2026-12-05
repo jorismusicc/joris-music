@@ -3,131 +3,296 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Joris Music — Coming Soon</title>
-  <meta name="description" content="Joris Music — neue Sounds, neue Energie. Die Website ist bald live." />
-  <meta name="theme-color" content="#05060a" />
+  <title>Joris — Musik, produziert zu Hause</title>
+  <meta name="description" content="Joris, Musiker und Produzent. Alle Songs selbst geschrieben, produziert und gemischt. Releases, Termine und Kontakt." />
+  <meta name="theme-color" content="#f7f4ee" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Joris Music — Coming Soon" />
-  <meta property="og:description" content="Neue Sounds, neue Energie. Die Website ist bald live." />
+  <meta property="og:site_name" content="Joris" />
+  <meta property="og:title" content="Joris — Musik, produziert zu Hause" />
+  <meta property="og:description" content="Alle Songs selbst geschrieben, produziert und gemischt. Releases, Termine und Kontakt." />
+  <meta property="og:locale" content="de_DE" />
+  <!-- ERSETZEN: absolute URL der Live-Seite + Vorschaubild (1200×630) -->
+  <meta property="og:url" content="https://joris-music.de/" />
+  <meta property="og:image" content="https://joris-music.de/img/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305060a'/%3E%3Cg fill='%238b5cf6'%3E%3Crect x='14' y='26' width='6' height='12' rx='3'/%3E%3Crect x='24' y='18' width='6' height='28' rx='3'/%3E%3Crect x='34' y='22' width='6' height='20' rx='3'/%3E%3Crect x='44' y='14' width='6' height='36' rx='3'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316130e'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23f7f4ee' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-
+  <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": "Joris",
+    "description": "Musiker und Produzent. Alle Songs selbst geschrieben, produziert und gemischt.",
+    "genre": ["ERSETZEN"],
+    "url": "https://joris-music.de/",
+    "sameAs": [
+      "https://instagram.com/ERSETZEN",
+      "https://tiktok.com/@ERSETZEN",
+      "https://youtube.com/@ERSETZEN",
+      "https://open.spotify.com/artist/ERSETZEN"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <!-- Hintergrund -->
-  <div class="bg" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-    <div class="grid-lines"></div>
-    <div class="grain"></div>
-    <div class="spotlight" id="spotlight"></div>
-  </div>
+  <a class="sr-only" href="#main">Zum Inhalt springen</a>
 
   <header class="site-header">
-    <a class="logo" href="#" aria-label="Joris Music Startseite">
-      <span class="logo-mark" aria-hidden="true">
-        <i></i><i></i><i></i><i></i>
-      </span>
-      <span class="logo-text">JORIS<span class="logo-dot">.</span>MUSIC</span>
-    </a>
-    <nav class="nav" aria-label="Hauptnavigation">
-      <a href="#music">Music</a>
-      <a href="#live">Live</a>
-      <a href="#about">About</a>
-    </nav>
-    <a class="header-cta" href="#notify">Updates</a>
+    <div class="wrap">
+      <a class="wordmark" href="/">Joris</a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#release">Release</a>
+        <a href="#musik">Musik</a>
+        <a href="#ueber">Über</a>
+        <a href="#live">Live</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <p class="badge">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        Im Studio · Coming Soon
-      </p>
+  <main id="main">
 
-      <h1 class="hero-title">
-        <span class="line">Sound,</span>
-        <span class="line">der <em>bleibt</em>.</span>
-      </h1>
+    <!-- ============ HERO ============ -->
+    <section class="hero wrap">
+      <div class="hero-inner">
+        <span class="label">Musiker &amp; Produzent — [Stadt]</span>
+        <h1>Joris</h1>
+        <p class="lede">
+          Ich schreibe, produziere und mische alles selbst.
+          <em>Zwischen Bett, Keyboard und Kaffeetasse.</em>
+        </p>
 
-      <p class="hero-sub">
-        Neue Tracks, spät nachts gebaut. Diese Seite ist noch ein Platzhalter —
-        aber der Sound dahinter ist es nicht.
-      </p>
+        <div class="hero-actions">
+          <a class="btn" href="#release">Neuesten Track hören <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn-text" href="#musik">Alle Releases</a>
+        </div>
 
-      <div class="actions">
-        <a class="btn btn-primary" href="#notify">
-          <span>Updates erhalten</span>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </a>
-        <a class="btn btn-ghost" href="#music">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-          <span>Reinhören</span>
-        </a>
-      </div>
-
-      <div class="equalizer" aria-hidden="true">
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <!-- ERSETZEN: echte Profile verlinken, nicht genutzte Zeile löschen -->
+        <div class="hero-meta">
+          <span>Zu hören auf</span>
+          <a href="#">Spotify</a>
+          <a href="#">Apple Music</a>
+          <a href="#">YouTube</a>
+          <a href="#">Instagram</a>
+        </div>
       </div>
     </section>
 
-    <section class="cards" id="music">
-      <article class="card">
-        <span class="card-index">01</span>
-        <h2>Drops</h2>
-        <p>Kurze Releases, unangekündigt. Wer hier vorbeischaut, hört sie zuerst.</p>
-        <span class="card-tag">in Arbeit</span>
-      </article>
-      <article class="card" id="live">
-        <span class="card-index">02</span>
-        <h2>Live</h2>
-        <p>Sets zwischen Club und Wohnzimmer. Termine folgen, sobald der Kalender steht.</p>
-        <span class="card-tag">bald</span>
-      </article>
-      <article class="card" id="about">
-        <span class="card-index">03</span>
-        <h2>About</h2>
-        <p>Ein Projekt, ein Ohr für Details und eine Schwäche für gute Bässe.</p>
-        <span class="card-tag">Hi</span>
-      </article>
+    <!-- ============ NEUESTER RELEASE ============ -->
+    <section class="section" id="release">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Neuester Release</h2>
+          <span class="label">[Monat] 2026</span>
+        </div>
+
+        <div class="release">
+          <!-- ERSETZEN: <img src="img/release.jpg" alt="Cover von …" /> einsetzen -->
+          <div class="media is-square" data-placeholder="Cover"></div>
+
+          <div class="release-info">
+            <span class="label">Single</span>
+            <h3>[Titel des Releases]</h3>
+            <p class="release-meta">[Monat] 2026 · geschrieben, produziert und gemischt von Joris</p>
+            <p>
+              [Zwei bis drei Sätze zum Track: Worum geht es, wie ist er entstanden,
+              was macht ihn besonders?]
+            </p>
+
+            <!-- ERSETZEN: Links zu den Plattformen, auf denen der Track wirklich liegt -->
+            <ul class="listen">
+              <li><a href="#">Spotify</a></li>
+              <li><a href="#">Apple Music</a></li>
+              <li><a href="#">YouTube</a></li>
+              <li><a href="#">SoundCloud</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="notify" id="notify">
-      <div class="notify-inner">
-        <h2>Sei da, wenn's losgeht.</h2>
-        <p>Trag dich ein und bekomm eine Nachricht zum ersten Drop. Kein Spam, versprochen.</p>
-        <form class="notify-form" id="notify-form" novalidate>
-          <label class="sr-only" for="email">E-Mail-Adresse</label>
-          <input id="email" name="email" type="email" placeholder="du@example.com" autocomplete="email" required />
-          <button type="submit">Eintragen</button>
-        </form>
-        <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+    <!-- ============ DISKOGRAFIE ============ -->
+    <section class="section" id="musik">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Musik</h2>
+          <span class="label">Diskografie</span>
+        </div>
+
+        <ol class="tracks">
+          <!--
+            NEUEN RELEASE HINZUFÜGEN: Diesen Block kopieren, an die erste Stelle
+            setzen und Texte/Link austauschen.
+
+            <li>
+              <a href="[Link zum Release]">
+                <span class="track-num">01</span>
+                <span class="track-title">[Titel]</span>
+                <span class="track-type">Single</span>
+                <span class="track-year">2026</span>
+              </a>
+            </li>
+          -->
+          <li>
+            <a href="#">
+              <span class="track-num">01</span>
+              <span class="track-title">[Titel des neuesten Releases]</span>
+              <span class="track-type">Single</span>
+              <span class="track-year">2026</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <span class="track-num">02</span>
+              <span class="track-title">[Titel]</span>
+              <span class="track-type">EP</span>
+              <span class="track-year">2025</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <span class="track-num">03</span>
+              <span class="track-title">[Titel]</span>
+              <span class="track-type">Single</span>
+              <span class="track-year">2025</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <span class="track-num">04</span>
+              <span class="track-title">[Titel]</span>
+              <span class="track-type">Single</span>
+              <span class="track-year">2024</span>
+            </a>
+          </li>
+        </ol>
+
+        <p class="tracks-note">Jeder Track entsteht bei mir zu Hause — von der ersten Idee bis zum fertigen Mix.</p>
+      </div>
+    </section>
+
+    <!-- ============ ÜBER ============ -->
+    <section class="section" id="ueber">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Über</h2>
+          <span class="label">Hinter der Musik</span>
+        </div>
+
+        <div class="about">
+          <div class="about-text">
+            <p class="lead">
+              [Ein Satz, der dich und deine Musik beschreibt — gern etwas
+              persönlicher als eine Genre-Angabe.]
+            </p>
+            <p>
+              [Kurz erzählen: Wie bist du zur Musik gekommen? Was machst du
+              selbst — Text, Aufnahme, Produktion, Mix? Seit wann?]
+            </p>
+            <p>
+              [Warum zu Hause? Was bedeutet es dir, alles in der eigenen Hand
+              zu haben? Das ist der Punkt, der dich von anderen unterscheidet.]
+            </p>
+          </div>
+
+          <figure class="about-figure">
+            <!-- ERSETZEN: <img src="img/portrait.jpg" alt="Joris im Studio" /> -->
+            <div class="media is-portrait" data-placeholder="Porträtfoto"></div>
+            <figcaption>[Porträtfoto, hochformat, mind. 1200 px breit]</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIVE ============ -->
+    <section class="section" id="live">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Live</h2>
+          <span class="label">Termine</span>
+        </div>
+
+        <!--
+          TERMIN HINZUFÜGEN: <ul class="empty-state"> durch diese Liste ersetzen.
+
+          <ul class="dates">
+            <li>
+              <span class="date-when">12.04.2026</span>
+              <span class="date-where">[Name der Location]</span>
+              <span class="date-city">[Stadt]</span>
+            </li>
+          </ul>
+        -->
+        <div class="empty-state">
+          Aktuell sind keine Termine geplant. Neue Daten kündige ich zuerst auf
+          Instagram und im Newsletter an.
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="newsletter" id="newsletter">
+      <div class="wrap newsletter-inner">
+        <div>
+          <span class="label">Newsletter</span>
+          <h2>Ein Release, eine Mail.</h2>
+          <p>Kein Spam, keine wöchentlichen Updates — nur eine Nachricht, wenn etwas Neues da ist.</p>
+        </div>
+
+        <div>
+          <form class="subscribe" id="subscribe-form" novalidate>
+            <label class="sr-only" for="email">E-Mail-Adresse</label>
+            <input id="email" name="email" type="email" placeholder="deine@adresse.de" autocomplete="email" required />
+            <button type="submit">Anmelden</button>
+          </form>
+          <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section class="section" id="kontakt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Kontakt</h2>
+          <span class="label">Booking · Features · Presse</span>
+        </div>
+
+        <div class="contact">
+          <div>
+            <!-- ERSETZEN: echte Mailadresse (im Link und im Text) -->
+            <a class="mail" href="mailto:hallo@joris-music.de">hallo@joris-music.de</a>
+            <p class="contact-note">Für Anfragen zu Auftritten, Zusammenarbeiten und Presse. Ich antworte in der Regel innerhalb von zwei Tagen.</p>
+          </div>
+
+          <!-- ERSETZEN: echte Links + Handles, nicht genutzte Zeilen löschen -->
+          <ul class="socials">
+            <li><a href="#"><span>Instagram</span><span class="handle">[@handle]</span></a></li>
+            <li><a href="#"><span>TikTok</span><span class="handle">[@handle]</span></a></li>
+            <li><a href="#"><span>YouTube</span><span class="handle">[@handle]</span></a></li>
+            <li><a href="#"><span>Spotify</span><span class="handle">[Profil]</span></a></li>
+            <li><a href="#"><span>SoundCloud</span><span class="handle">[Profil]</span></a></li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>© <span id="year">2026</span> Joris Music</span>
-    <span class="footer-links">
-      <a href="#" aria-disabled="true">Instagram</a>
-      <a href="#" aria-disabled="true">SoundCloud</a>
-      <a href="#" aria-disabled="true">Spotify</a>
-    </span>
-    <span class="footer-build">Platzhalter v1</span>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Joris</span>
+      <nav aria-label="Rechtliches">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="#main">Nach oben</a>
+      </nav>
+    </div>
   </footer>
 
   <script src="app.js" defer></script>

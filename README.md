@@ -12,7 +12,7 @@ datenschutz.html  Datenschutzerklärung
 404.html          Fehlerseite
 style.css         komplettes Design
 app.js            Footer-Jahr + Newsletter-Validierung (mehr nicht)
-fonts/            Instrument Serif + Inter, lokal
+fonts/            Archivo + Space Mono, lokal
 _headers          Security-Header + Caching für Cloudflare Pages
 ```
 

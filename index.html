@@ -3,24 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Joris — Musik, produziert zu Hause</title>
-  <meta name="description" content="Joris, Musiker und Produzent. Alle Songs selbst geschrieben, produziert und gemischt. Releases, Termine und Kontakt." />
-  <meta name="theme-color" content="#f7f4ee" />
+  <title>JORIS — Musik, selbst produziert</title>
+  <meta name="description" content="Joris, Musiker und Produzent. Text, Aufnahme, Produktion und Mix aus einem Zimmer. Releases, Termine, Kontakt." />
+  <meta name="theme-color" content="#f0eee8" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Joris" />
-  <meta property="og:title" content="Joris — Musik, produziert zu Hause" />
-  <meta property="og:description" content="Alle Songs selbst geschrieben, produziert und gemischt. Releases, Termine und Kontakt." />
+  <meta property="og:title" content="JORIS — Musik, selbst produziert" />
+  <meta property="og:description" content="Text, Aufnahme, Produktion und Mix aus einem Zimmer." />
   <meta property="og:locale" content="de_DE" />
   <!-- ERSETZEN: absolute URL der Live-Seite + Vorschaubild (1200×630) -->
   <meta property="og:url" content="https://joris-music.de/" />
   <meta property="og:image" content="https://joris-music.de/img/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316130e'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23f7f4ee' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0b'/%3E%3Ctext x='32' y='47' font-family='Helvetica,Arial,sans-serif' font-weight='bold' font-size='42' fill='%23f0eee8' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E" />
 
-  <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
 
   <script type="application/ld+json">
@@ -28,7 +27,7 @@
     "@context": "https://schema.org",
     "@type": "MusicGroup",
     "name": "Joris",
-    "description": "Musiker und Produzent. Alle Songs selbst geschrieben, produziert und gemischt.",
+    "description": "Musiker und Produzent. Text, Aufnahme, Produktion und Mix aus einem Zimmer.",
     "genre": ["ERSETZEN"],
     "url": "https://joris-music.de/",
     "sameAs": [
@@ -45,7 +44,7 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a class="wordmark" href="/">Joris</a>
+      <a class="wordmark" href="/">Joris<span class="dot">.</span></a>
       <nav class="nav" aria-label="Hauptnavigation">
         <a href="#release">Release</a>
         <a href="#musik">Musik</a>
@@ -60,27 +59,28 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero wrap">
-      <div class="hero-inner">
-        <span class="label">Musiker &amp; Produzent — [Stadt]</span>
-        <h1>Joris</h1>
-        <p class="lede">
-          Ich schreibe, produziere und mische alles selbst.
-          <em>Zwischen Bett, Keyboard und Kaffeetasse.</em>
-        </p>
+      <div class="hero-top">
+        <span class="label">Musiker &amp; Produzent</span>
+        <span class="label">[Stadt] / DE</span>
+      </div>
 
+      <h1>Joris<span class="dot">.</span></h1>
+
+      <div class="hero-bottom">
+        <p class="lede">Alles aus einem Zimmer. Nichts davon klingt danach.</p>
         <div class="hero-actions">
-          <a class="btn" href="#release">Neuesten Track hören <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="#release">Neuester Track <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn-text" href="#musik">Alle Releases</a>
         </div>
+      </div>
 
-        <!-- ERSETZEN: echte Profile verlinken, nicht genutzte Zeile löschen -->
-        <div class="hero-meta">
-          <span>Zu hören auf</span>
-          <a href="#">Spotify</a>
-          <a href="#">Apple Music</a>
-          <a href="#">YouTube</a>
-          <a href="#">Instagram</a>
-        </div>
+      <!-- ERSETZEN: echte Profile verlinken, nicht genutzte Zeile löschen -->
+      <div class="hero-meta">
+        <span>Auch auf</span>
+        <a href="#">Spotify</a>
+        <a href="#">Apple Music</a>
+        <a href="#">YouTube</a>
+        <a href="#">Instagram</a>
       </div>
     </section>
 
@@ -88,8 +88,8 @@
     <section class="section" id="release">
       <div class="wrap">
         <div class="section-head">
-          <h2>Neuester Release</h2>
-          <span class="label">[Monat] 2026</span>
+          <h2>Release</h2>
+          <span class="label">01 / Neuester Release</span>
         </div>
 
         <div class="release">
@@ -99,10 +99,10 @@
           <div class="release-info">
             <span class="label">Single</span>
             <h3>[Titel des Releases]</h3>
-            <p class="release-meta">[Monat] 2026 · geschrieben, produziert und gemischt von Joris</p>
+            <p class="release-meta">[Monat] 2026 · 3:42 · produziert von mir</p>
             <p>
-              [Zwei bis drei Sätze zum Track: Worum geht es, wie ist er entstanden,
-              was macht ihn besonders?]
+              [Zwei, drei Sätze: worum es geht, wie er entstanden ist und was die
+              Idee dahinter war.]
             </p>
 
             <!-- ERSETZEN: Links zu den Plattformen, auf denen der Track wirklich liegt -->
@@ -122,7 +122,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Musik</h2>
-          <span class="label">Diskografie</span>
+          <span class="label">02 / Diskografie</span>
         </div>
 
         <!--
@@ -258,7 +258,7 @@
           </li>
         </ol>
 
-        <p class="tracks-note">Jeder Track entsteht bei mir zu Hause — von der ersten Idee bis zum fertigen Mix.</p>
+        <p class="tracks-note">Alles hier entstanden. Nichts davon eingekauft.</p>
       </div>
     </section>
 
@@ -267,29 +267,31 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Über</h2>
-          <span class="label">Hinter der Musik</span>
+          <span class="label">03 / Kurzfassung</span>
         </div>
 
         <div class="about">
           <div class="about-text">
             <p class="lead">
-              [Ein Satz, der dich und deine Musik beschreibt — gern etwas
-              persönlicher als eine Genre-Angabe.]
+              [Ein Satz, der hängen bleibt. Kein Genre, keine Buzzwords.]
             </p>
             <p>
-              [Kurz erzählen: Wie bist du zur Musik gekommen? Was machst du
-              selbst — Text, Aufnahme, Produktion, Mix? Seit wann?]
+              Ich mache das allein: Text, Aufnahme, Produktion, Mix. Kein Team,
+              kein Studio, keine Kompromisse.
             </p>
             <p>
-              [Warum zu Hause? Was bedeutet es dir, alles in der eigenen Hand
-              zu haben? Das ist der Punkt, der dich von anderen unterscheidet.]
+              [Wie du angefangen hast — seit wann, womit, warum. Zwei Sätze,
+              keine Biografie.]
+            </p>
+            <p>
+              [Woran du gerade sitzt und wohin es geht.]
             </p>
           </div>
 
           <figure class="about-figure">
             <!-- ERSETZEN: <img src="img/portrait.jpg" alt="Joris im Studio" /> -->
             <div class="media is-portrait" data-placeholder="Porträtfoto"></div>
-            <figcaption>[Porträtfoto, hochformat, mind. 1200 px breit]</figcaption>
+            <figcaption>[Porträt, hochformat, mind. 1200 px]</figcaption>
           </figure>
         </div>
       </div>
@@ -300,11 +302,11 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Live</h2>
-          <span class="label">Termine</span>
+          <span class="label">04 / Termine</span>
         </div>
 
         <!--
-          TERMIN HINZUFÜGEN: <ul class="empty-state"> durch diese Liste ersetzen.
+          TERMIN HINZUFÜGEN: <div class="empty-state"> durch diese Liste ersetzen.
 
           <ul class="dates">
             <li>
@@ -315,8 +317,7 @@
           </ul>
         -->
         <div class="empty-state">
-          Aktuell sind keine Termine geplant. Neue Daten kündige ich zuerst auf
-          Instagram und im Newsletter an.
+          Nichts geplant. Wenn was kommt, steht es hier zuerst.
         </div>
       </div>
     </section>
@@ -326,8 +327,8 @@
       <div class="wrap newsletter-inner">
         <div>
           <span class="label">Newsletter</span>
-          <h2>Ein Release, eine Mail.</h2>
-          <p>Kein Spam, keine wöchentlichen Updates — nur eine Nachricht, wenn etwas Neues da ist.</p>
+          <h2>Ein Release. Eine Mail.</h2>
+          <p>Kein Spam, keine Weekly-Updates, keine Recaps. Nur die Nachricht, wenn etwas rauskommt.</p>
         </div>
 
         <div>
@@ -346,14 +347,14 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Kontakt</h2>
-          <span class="label">Booking · Features · Presse</span>
+          <span class="label">05 / Booking · Features · Presse</span>
         </div>
 
         <div class="contact">
           <div>
             <!-- ERSETZEN: echte Mailadresse (im Link und im Text) -->
             <a class="mail" href="mailto:hallo@joris-music.de">hallo@joris-music.de</a>
-            <p class="contact-note">Für Anfragen zu Auftritten, Zusammenarbeiten und Presse. Ich antworte in der Regel innerhalb von zwei Tagen.</p>
+            <p class="contact-note">Keine Anfrage zu klein. Ich antworte selbst — meistens innerhalb von zwei Tagen.</p>
           </div>
 
           <!-- ERSETZEN: echte Links + Handles, nicht genutzte Zeilen löschen -->

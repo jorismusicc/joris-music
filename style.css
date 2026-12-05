@@ -384,18 +384,36 @@ img { max-width: 100%; display: block; }
   border-bottom: 1px solid var(--line);
 }
 
-.tracks a {
+.track {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) auto auto;
+  grid-template-columns: 3rem minmax(0, 1fr) auto auto auto;
   align-items: baseline;
   gap: 4px 24px;
+  width: 100%;
   padding: 20px 4px;
-  text-decoration: none;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
   transition: padding-left 0.2s ease, color 0.2s ease;
 }
 
-.tracks a:hover {
+.track:hover {
   padding-left: 12px;
+  color: var(--accent);
+}
+
+.track-hint {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.track:hover .track-hint {
   color: var(--accent);
 }
 
@@ -430,6 +448,94 @@ img { max-width: 100%; display: block; }
   font-size: 0.85rem;
   color: var(--muted);
 }
+
+/* ---------- Song-Detail (Dialog) ---------- */
+
+.song-dialog {
+  width: min(680px, calc(100vw - 32px));
+  max-height: min(86vh, 900px);
+  margin: auto;
+  padding: clamp(28px, 5vw, 52px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.song-dialog::backdrop {
+  background: rgba(22, 19, 14, 0.55);
+}
+
+.song-dialog[open] {
+  animation: dialog-in 0.18s ease-out;
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.song-dialog h2 {
+  font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+  margin: 6px 0 24px;
+  padding-right: 28px;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  font-family: var(--sans);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.dialog-close:hover { color: var(--ink); }
+
+.song-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 16px 24px;
+  margin: 0 0 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.song-meta div { margin: 0; }
+
+.song-meta dt {
+  margin-bottom: 3px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.song-meta dd {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.song-story {
+  margin-bottom: 26px;
+  max-width: 58ch;
+  color: var(--ink-soft);
+}
+
+.song-story p + p { margin-top: 1em; }
+
+.song-dialog .listen { margin-top: 4px; }
 
 /* ---------- Über ---------- */
 
@@ -739,11 +845,12 @@ img { max-width: 100%; display: block; }
 
   .newsletter-inner { align-items: start; }
 
-  .tracks a {
+  .track {
     grid-template-columns: 2.5rem minmax(0, 1fr) auto;
   }
 
-  .track-type { display: none; }
+  .track-type,
+  .track-hint { display: none; }
 }
 
 @media (max-width: 560px) {

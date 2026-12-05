@@ -125,51 +125,136 @@
           <span class="label">Diskografie</span>
         </div>
 
-        <ol class="tracks">
-          <!--
-            NEUEN RELEASE HINZUFÜGEN: Diesen Block kopieren, an die erste Stelle
-            setzen und Texte/Link austauschen.
+        <!--
+          SO FUNKTIONIERT EIN EINTRAG:
+          Der <button class="track"> ist die Zeile in der Liste. Ein Klick darauf
+          öffnet die Detailansicht. Der Inhalt dieser Ansicht steht direkt darunter
+          im <div class="track-detail" hidden> — gleicher Song, gleiche Stelle.
 
-            <li>
-              <a href="[Link zum Release]">
-                <span class="track-num">01</span>
-                <span class="track-title">[Titel]</span>
-                <span class="track-type">Single</span>
-                <span class="track-year">2026</span>
-              </a>
-            </li>
-          -->
+          NEUEN SONG HINZUFÜGEN: Diesen kompletten <li>-Block kopieren, als erstes
+          <li> einsetzen und alle eckigen Klammern ersetzen. Die Nummern (01, 02 …)
+          von Hand hochzählen. Der data-title muss exakt dem Titel in der Zeile
+          entsprechen — er wird als Überschrift im Dialog angezeigt.
+        -->
+        <ol class="tracks">
           <li>
-            <a href="#">
+            <button class="track" type="button" data-title="[Titel des neuesten Releases]" aria-haspopup="dialog">
               <span class="track-num">01</span>
               <span class="track-title">[Titel des neuesten Releases]</span>
               <span class="track-type">Single</span>
               <span class="track-year">2026</span>
-            </a>
+              <span class="track-hint">Info</span>
+            </button>
+
+            <div class="track-detail" hidden>
+              <dl class="song-meta">
+                <div><dt>Veröffentlicht</dt><dd>[14. März 2026]</dd></div>
+                <div><dt>Länge</dt><dd>[3:42]</dd></div>
+                <div><dt>Typ</dt><dd>Single</dd></div>
+                <div><dt>Produktion</dt><dd>Joris</dd></div>
+              </dl>
+
+              <div class="song-story">
+                <p>
+                  [Wie ist der Song entstanden? Wo warst du, was war die erste
+                  Idee, welches Sample oder welches Instrument hat den Anfang
+                  gemacht?]
+                </p>
+                <p>
+                  [Worum geht es im Text, was war die Absicht dahinter — und was
+                  hast du beim Produzieren ausprobiert, das du vorher noch nie
+                  gemacht hast?]
+                </p>
+              </div>
+
+              <ul class="listen">
+                <li><a href="#">Spotify</a></li>
+                <li><a href="#">Apple Music</a></li>
+                <li><a href="#">YouTube</a></li>
+                <li><a href="#">SoundCloud</a></li>
+              </ul>
+            </div>
           </li>
+
           <li>
-            <a href="#">
+            <button class="track" type="button" data-title="[Titel]" aria-haspopup="dialog">
               <span class="track-num">02</span>
               <span class="track-title">[Titel]</span>
               <span class="track-type">EP</span>
               <span class="track-year">2025</span>
-            </a>
+              <span class="track-hint">Info</span>
+            </button>
+
+            <div class="track-detail" hidden>
+              <dl class="song-meta">
+                <div><dt>Veröffentlicht</dt><dd>[Datum]</dd></div>
+                <div><dt>Länge</dt><dd>[3:12]</dd></div>
+                <div><dt>Typ</dt><dd>EP</dd></div>
+                <div><dt>Produktion</dt><dd>Joris</dd></div>
+              </dl>
+              <div class="song-story">
+                <p>[Hintergrund zu diesem Release.]</p>
+              </div>
+              <ul class="listen">
+                <li><a href="#">Spotify</a></li>
+                <li><a href="#">Apple Music</a></li>
+                <li><a href="#">YouTube</a></li>
+              </ul>
+            </div>
           </li>
+
           <li>
-            <a href="#">
+            <button class="track" type="button" data-title="[Titel]" aria-haspopup="dialog">
               <span class="track-num">03</span>
               <span class="track-title">[Titel]</span>
               <span class="track-type">Single</span>
               <span class="track-year">2025</span>
-            </a>
+              <span class="track-hint">Info</span>
+            </button>
+
+            <div class="track-detail" hidden>
+              <dl class="song-meta">
+                <div><dt>Veröffentlicht</dt><dd>[Datum]</dd></div>
+                <div><dt>Länge</dt><dd>[2:58]</dd></div>
+                <div><dt>Typ</dt><dd>Single</dd></div>
+                <div><dt>Produktion</dt><dd>Joris</dd></div>
+              </dl>
+              <div class="song-story">
+                <p>[Hintergrund zu diesem Release.]</p>
+              </div>
+              <ul class="listen">
+                <li><a href="#">Spotify</a></li>
+                <li><a href="#">Apple Music</a></li>
+                <li><a href="#">YouTube</a></li>
+              </ul>
+            </div>
           </li>
+
           <li>
-            <a href="#">
+            <button class="track" type="button" data-title="[Titel]" aria-haspopup="dialog">
               <span class="track-num">04</span>
               <span class="track-title">[Titel]</span>
               <span class="track-type">Single</span>
               <span class="track-year">2024</span>
-            </a>
+              <span class="track-hint">Info</span>
+            </button>
+
+            <div class="track-detail" hidden>
+              <dl class="song-meta">
+                <div><dt>Veröffentlicht</dt><dd>[Datum]</dd></div>
+                <div><dt>Länge</dt><dd>[3:05]</dd></div>
+                <div><dt>Typ</dt><dd>Single</dd></div>
+                <div><dt>Produktion</dt><dd>Joris</dd></div>
+              </dl>
+              <div class="song-story">
+                <p>[Hintergrund zu diesem Release.]</p>
+              </div>
+              <ul class="listen">
+                <li><a href="#">Spotify</a></li>
+                <li><a href="#">Apple Music</a></li>
+                <li><a href="#">YouTube</a></li>
+              </ul>
+            </div>
           </li>
         </ol>
 
@@ -294,6 +379,13 @@
       </nav>
     </div>
   </footer>
+
+  <dialog class="song-dialog" id="song-dialog" aria-labelledby="song-dialog-title">
+    <button class="dialog-close" type="button" data-close aria-label="Schließen">×</button>
+    <span class="label">Song</span>
+    <h2 id="song-dialog-title"></h2>
+    <div id="song-dialog-body"></div>
+  </dialog>
 
   <script src="app.js" defer></script>
 </body>

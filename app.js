@@ -1,11 +1,57 @@
-// Minimal: Jahr im Footer + Newsletter-Platzhalter.
-// Mehr braucht diese Seite nicht.
+// Jahr im Footer, Song-Details und Newsletter-Platzhalter.
+// Bewusst klein gehalten — hier steckt keine Logik, die gepflegt werden muss.
 
 (function () {
   "use strict";
 
+  /* ---------- Jahr im Footer ---------- */
+
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------- Song-Details ---------- */
+
+  var dialog = document.getElementById("song-dialog");
+  var dialogTitle = document.getElementById("song-dialog-title");
+  var dialogBody = document.getElementById("song-dialog-body");
+
+  if (dialog && dialogTitle && dialogBody && typeof dialog.showModal === "function") {
+    var triggers = document.querySelectorAll(".track");
+
+    Array.prototype.forEach.call(triggers, function (button) {
+      button.addEventListener("click", function () {
+        var item = button.closest("li");
+        var detail = item ? item.querySelector(".track-detail") : null;
+        if (!detail) return;
+
+        dialogTitle.textContent = button.getAttribute("data-title") || "";
+        dialogBody.innerHTML = detail.innerHTML;
+        dialog.showModal();
+      });
+    });
+
+    // Schließen-Button
+    var closeBtn = dialog.querySelector("[data-close]");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        dialog.close();
+      });
+    }
+
+    // Klick neben den Dialog schließt ihn ebenfalls
+    dialog.addEventListener("click", function (event) {
+      if (event.target !== dialog) return;
+      var rect = dialog.getBoundingClientRect();
+      var inside =
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+      if (!inside) dialog.close();
+    });
+  }
+
+  /* ---------- Newsletter ---------- */
 
   var form = document.getElementById("subscribe-form");
   var note = document.getElementById("form-note");

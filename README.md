@@ -31,8 +31,10 @@ Konkret:
 2. **Stadt / Genre** — Hero-Zeile, JSON-LD (`"genre"`).
 3. **Release-Daten** — Titel, Monat, Beschreibung und die Plattform-Links in
    `#release`. Cover unter `img/` ablegen und im `.media`-Block als `<img>` einsetzen.
-4. **Diskografie** — Listeneinträge in `#musik`. Der Kommentar darüber zeigt den
-   Block zum Kopieren für neue Releases.
+4. **Diskografie** — Listeneinträge in `#musik`. Jeder Eintrag besteht aus zwei
+   Teilen: der Zeile (`<button class="track">`) und der Detailansicht
+   (`<div class="track-detail" hidden>`). Der Kommentar darüber zeigt den Block
+   zum Kopieren für neue Releases.
 5. **Über-Text** — drei Absätze in `#ueber`, plus Porträtfoto.
 6. **Live-Termine** — solange keine Termine da sind, bleibt der leere Zustand stehen.
    Der Kommentar in `#live` enthält die fertige Liste zum Einkopieren.
@@ -47,6 +49,53 @@ Konkret:
 
 Bilder gehören in einen Ordner `img/` (selbst anlegen). Empfehlung: Cover als
 JPG/WebP, max. 1600 px, unter 300 KB.
+
+## Song-Details
+
+Klick auf eine Zeile in „Musik" öffnet ein Fenster mit Release-Datum, Länge,
+Typ, Produktion, deinem Text zur Entstehung und den Hör-Links.
+
+Im HTML sieht ein Eintrag so aus:
+
+```html
+<li>
+  <button class="track" type="button" data-title="Titel" aria-haspopup="dialog">
+    <span class="track-num">01</span>
+    <span class="track-title">Titel</span>
+    <span class="track-type">Single</span>
+    <span class="track-year">2026</span>
+    <span class="track-hint">Info</span>
+  </button>
+
+  <div class="track-detail" hidden>
+    <dl class="song-meta">
+      <div><dt>Veröffentlicht</dt><dd>14. März 2026</dd></div>
+      <div><dt>Länge</dt><dd>3:42</dd></div>
+      <div><dt>Typ</dt><dd>Single</dd></div>
+      <div><dt>Produktion</dt><dd>Joris</dd></div>
+    </dl>
+    <div class="song-story">
+      <p>Wie der Song entstanden ist …</p>
+    </div>
+    <ul class="listen">
+      <li><a href="https://open.spotify.com/…">Spotify</a></li>
+    </ul>
+  </div>
+</li>
+```
+
+Wichtig:
+
+- `data-title` und `track-title` sollten identisch sein — ersteres wird als
+  Überschrift im Fenster benutzt.
+- Felder im `<dl>` kannst du weglassen oder ergänzen (z. B. „Text", „Mix",
+  „Feature"). Ein `<div><dt>Label</dt><dd>Wert</dd></div>` pro Zeile.
+- Mehrere Absätze im Hintergrundtext: einfach mehrere `<p>` hintereinander.
+- Die Reihenfolge in der Liste sollte der Reihenfolge im Fenster entsprechen —
+  also neueste oben, Nummern `01`, `02`, `03` … von Hand hochzählen.
+- Der komplette `<div class="track-detail">` bleibt `hidden`; er wird nur beim
+  Klick sichtbar. Ohne JavaScript passiert nichts — die Zeile ist dann nur
+  Beschriftung.
 
 ## Lokal ansehen
 
